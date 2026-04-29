@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Morgan — Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111010;
+    --ink-soft: #4a4845;
+    --ink-muted: #8a8784;
+    --cream: #f7f4ef;
+    --cream-dark: #ede9e1;
+    --accent: #c94f2e;
+    --accent-light: #f4e8e4;
+    --gold: #b8922a;
+    --white: #ffffff;
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+  }
+  .hero-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-ctas { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+  .hero-right {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    bottom: 80px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.08;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    z-index: 1;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    padding: 2rem;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .hero-quote {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 2rem;
+    max-width: 360px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    max-width: 600px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* EXPERTISE */
+  #expertise { background: var(--white); }
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--cream-dark);
+    margin-top: 4rem;
+    border: 1px solid var(--cream-dark);
+  }
+  .expertise-card {
+    background: var(--white);
+    padding: 3rem 2.5rem;
+    transition: background 0.25s;
+  }
+  .expertise-card:hover { background: var(--cream); }
+  .expertise-icon {
+    width: 48px; height: 48px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+  }
+  .expertise-card h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .expertise-card p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .expertise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    background: var(--cream);
+    color: var(--ink-soft);
+    border: 1px solid var(--cream-dark);
+  }
+
+  /* WORK */
+  #work { background: var(--cream); }
+  .work-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .case-card {
+    background: var(--white);
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .case-card:hover { transform: translateY(-4px); }
+  .case-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
+  .case-visual {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    position: relative;
+  }
+  .case-card.featured .case-visual { aspect-ratio: unset; min-height: 360px; }
+  .case-visual-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.3);
+    position: relative;
+  }
+  .case-visual-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 100%);
+  }
+  .vis-campaign { background: #1a1a2e; }
+  .vis-social { background: #0d3b2e; }
+  .vis-brand { background: #2e1a1a; }
+  .case-content { padding: 2rem 2rem 2.5rem; }
+  .case-card.featured .case-content {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .case-type {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .case-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .case-card.featured .case-title { font-size: 2rem; }
+  .case-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+    line-height: 1.75;
+  }
+  .case-metrics {
+    display: flex;
+    gap: 2rem;
+  }
+  .metric { display: flex; flex-direction: column; gap: 0.2rem; }
+  .metric-val {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .metric-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .case-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 1.5rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    padding-bottom: 2px;
+  }
+  .case-cta:hover { border-color: var(--accent); }
+  .case-cta::after { content: '→'; }
+
+  /* BRANDS */
+  #brands { background: var(--ink); padding: 5rem 4rem; }
+  #brands .section-label { color: rgba(255,255,255,0.4); }
+  #brands .section-label::before { background: rgba(255,255,255,0.4); }
+  #brands .section-title { color: var(--white); }
+  .brands-scroll {
+    display: flex;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-style: italic;
+    color: rgba(255,255,255,0.2);
+    white-space: nowrap;
+    transition: color 0.2s;
+    cursor: default;
+  }
+  .brand-name:hover { color: rgba(255,255,255,0.6); }
+
+  /* ABOUT */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .about-portrait {
+    aspect-ratio: 3/4;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-portrait::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.15;
+  }
+  .portrait-text {
+    position: absolute;
+    bottom: 3rem; left: 3rem; right: 3rem;
+  }
+  .portrait-text p {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.4;
+  }
+  .portrait-offset {
+    position: absolute;
+    top: 2rem; right: -1.5rem;
+    width: 100px; height: 6px;
+    background: var(--accent);
+  }
+  .about-content { }
+  .about-bio {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+    line-height: 1.85;
+  }
+  .about-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .skill-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .skill-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .skill-bar {
+    height: 2px;
+    background: var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: var(--accent);
+  }
+
+  /* CONTACT */
+  #contact { background: var(--white); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+  .contact-info h3 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .contact-info p {
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+  .contact-details { list-style: none; }
+  .contact-details li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .contact-details li span:first-child {
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    min-width: 80px;
+    padding-top: 2px;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--accent);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .submit-btn:hover { background: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer .logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+  }
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+  .social-links { display: flex; gap: 1.5rem; }
+  .social-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .social-links a:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .case-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-portrait { aspect-ratio: 4/3; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Alex Morgan</a>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="hero-tag fade-up">Senior Marketing Director</div>
+    <h1 class="fade-up delay-1">Campaigns that <em>move</em> people — and markets.</h1>
+    <p class="hero-desc fade-up delay-2">I build brand stories that resonate, campaigns that convert, and strategies that scale. 10+ years of agency experience across global brands.</p>
+    <div class="hero-ctas fade-up delay-3">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up delay-2">
+    <p class="hero-quote">"Marketing is no longer about the stuff you make, but the stories you tell."</p>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Years Agency</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">$50<span>M</span></div>
+        <div class="stat-label">Media Managed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">40<span>+</span></div>
+        <div class="stat-label">Brands Served</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3<span>×</span></div>
+        <div class="stat-label">Avg. ROI Lift</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-label reveal">Disciplines</div>
+  <h2 class="section-title reveal">Where strategy meets <em>craft</em></h2>
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">📣</div>
+      <h3>Campaign Strategy</h3>
+      <p>Full-funnel campaigns from ideation to execution. I develop integrated media plans that reach audiences at every touchpoint — paid, earned, and owned — with a relentless focus on measurable outcomes.</p>
+      <div class="expertise-tags">
+        <span class="tag">Integrated Campaigns</span>
+        <span class="tag">Media Planning</span>
+        <span class="tag">Performance</span>
+        <span class="tag">Funnel Optimization</span>
+      </div>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">📱</div>
+      <h3>Social & Content</h3>
+      <p>Platform-native content strategies that drive engagement and community growth. From editorial calendars to viral activations, I develop content ecosystems that build lasting brand affinity.</p>
+      <div class="expertise-tags">
+        <span class="tag">Content Strategy</span>
+        <span class="tag">Social Media</span>
+        <span class="tag">Influencer</span>
+        <span class="tag">Community</span>
+      </div>
+    </div>
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">✦</div>
+      <h3>Brand Strategy</h3>
+      <p>Positioning, identity, and narrative architecture for brands ready to stand out. I help organisations define their voice, own their category, and forge emotional connections with the audiences that matter most.</p>
+      <div class="expertise-tags">
+        <span class="tag">Brand Positioning</span>
+        <span class="tag">Identity Systems</span>
+        <span class="tag">Messaging</span>
+        <span class="tag">Rebrands</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-intro">
+    <div>
+      <div class="section-label reveal">Selected Work</div>
+      <h2 class="section-title reveal">Campaigns that <em>delivered</em></h2>
+    </div>
+  </div>
+  <div class="work-grid">
+    <!-- Featured Case -->
+    <div class="case-card featured reveal">
+      <div class="case-visual">
+        <div class="case-visual-inner vis-campaign">Campaign</div>
+      </div>
+      <div class="case-content">
+        <div class="case-type">Integrated Campaign · FMCG</div>
+        <h3 class="case-title">Relaunching a Legacy Brand for a New Generation</h3>
+        <p class="case-desc">Led the strategic rebrand and 360° campaign for a 60-year-old household brand entering a new competitive era. Repositioned the brand across TV, digital, OOH, and social — driving the strongest sales quarter in the brand's history.</p>
+        <div class="case-metrics">
+          <div class="metric">
+            <span class="metric-val">+42%</span>
+            <span class="metric-label">Brand recall</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">+28%</span>
+            <span class="metric-label">Sales lift</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">3.8×</span>
+            <span class="metric-label">ROAS</span>
+          </div>
+        </div>
+        <a href="#" class="case-cta">View Case Study</a>
+      </div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-card reveal">
+      <div class="case-visual">
+        <div class="case-visual-inner vis-social">Social</div>
+      </div>
+      <div class="case-content">
+        <div class="case-type">Social Strategy · Fashion</div>
+        <h3 class="case-title">Growing a DTC Brand from 0 to 500K Followers</h3>
+        <p class="case-desc">Developed the full content and creator strategy for a sustainable fashion startup's launch — earning a loyal, highly engaged community from scratch.</p>
+        <div class="case-metrics">
+          <div class="metric">
+            <span class="metric-val">500K</span>
+            <span class="metric-label">Followers</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">6.2%</span>
+            <span class="metric-label">Eng. rate</span>
+          </div>
+        </div>
+        <a href="#" class="case-cta">View Case Study</a>
+      </div>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-card reveal">
+      <div class="case-visual">
+        <div class="case-visual-inner vis-brand">Brand</div>
+      </div>
+      <div class="case-content">
+        <div class="case-type">Brand Strategy · B2B SaaS</div>
+        <h3 class="case-title">Category Ownership for an Emerging Tech Platform</h3>
+        <p class="case-desc">Crafted the positioning and messaging architecture for a B2B SaaS company seeking to own a new product category — from brand story to sales enablement.</p>
+        <div class="case-metrics">
+          <div class="metric">
+            <span class="metric-val">2×</span>
+            <span class="metric-label">Pipeline</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">Top 3</span>
+            <span class="metric-label">Category rank</span>
+          </div>
+        </div>
+        <a href="#" class="case-cta">View Case Study</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-label">Clients & Partners</div>
+  <h2 class="section-title">Brands I've <em>worked with</em></h2>
+  <div class="brands-scroll reveal">
+    <span class="brand-name">Unilever</span>
+    <span class="brand-name">Ogilvy</span>
+    <span class="brand-name">Nike</span>
+    <span class="brand-name">Spotify</span>
+    <span class="brand-name">Saatchi &amp; Saatchi</span>
+    <span class="brand-name">Heineken</span>
+    <span class="brand-name">BCG</span>
+    <span class="brand-name">Zalando</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">About Me</div>
+  <h2 class="section-title reveal">Strategist. Storyteller. <em>Results-driven.</em></h2>
+  <div class="about-grid">
+    <div class="about-portrait reveal">
+      <div class="portrait-offset"></div>
+      <div class="portrait-text">
+        <p>"I believe the best marketing doesn't feel like marketing at all."</p>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <p class="about-bio">I'm a senior marketing director with over a decade of agency experience, helping global brands and ambitious startups build campaigns that matter. My work lives at the intersection of consumer insight, creative strategy, and performance — I don't believe you have to choose between art and science.</p>
+      <p class="about-bio">I've led teams across London, New York, and Singapore, working on everything from pan-European rebrands to scrappy DTC launches. I'm energised by briefs that require both bold creative thinking and rigorous strategic discipline.</p>
+      <p class="about-bio">Currently open to select senior engagements, consulting partnerships, and advisory roles.</p>
+      <div class="about-skills">
+        <div class="skill-row">
+          <span class="skill-name">Brand Strategy</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Campaign Direction</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Social & Content</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Performance Marketing</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Team Leadership</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Client Management</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 93%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Get In Touch</div>
+  <h2 class="section-title reveal">Let's build something <em>worth talking about</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Open for new projects and partnerships.</h3>
+      <p>Whether you're looking for strategic counsel, a hands-on campaign lead, or a long-term creative partner — I'd love to hear about your challenge.</p>
+      <ul class="contact-details">
+        <li>
+          <span>Email</span>
+          <span>alex.morgan@email.com</span>
+        </li>
+        <li>
+          <span>Location</span>
+          <span>London, UK — available globally</span>
+        </li>
+        <li>
+          <span>LinkedIn</span>
+          <span>linkedin.com/in/alexmorganmktg</span>
+        </li>
+        <li>
+          <span>Availability</span>
+          <span>Currently taking on select Q3 2026 projects</span>
+        </li>
+      </ul>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jane@company.com">
+      </div>
+      <div class="form-group">
+        <label>Project Type</label>
+        <select>
+          <option value="">Select a category...</option>
+          <option>Campaign Strategy</option>
+          <option>Brand Strategy</option>
+          <option>Social & Content</option>
+          <option>Advisory / Consulting</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell me about your project</label>
+        <textarea rows="5" placeholder="Share a bit about what you're working on, your timeline, and any key challenges..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="this.textContent='Message Sent ✓'; this.style.background='#2d6a4f'; setTimeout(() => { this.textContent='Send Message'; this.style.background=''; }, 3000)">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Alex Morgan</span>
+  <p>© 2026 Alex Morgan. All rights reserved.</p>
+  <div class="social-links">
+    <a href="#">LinkedIn</a>
+    <a href="#">Instagram</a>
+    <a href="#">Behance</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      e.preventDefault();
+      document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
